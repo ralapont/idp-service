@@ -15,6 +15,7 @@ class VaultService:
         return self.client.is_authenticated()
 
     def get_secret(self, path: str) -> dict:
+
         response = (
             self.client.secrets.kv.v2.read_secret_version(
                 path=path,
@@ -23,4 +24,10 @@ class VaultService:
         )
 
         return response["data"]["data"]
-    
+
+    def get_database_credentials(self) -> dict:
+
+        return self.get_secret(
+            settings.vault_secret_path
+        )
+        
