@@ -2,17 +2,18 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "idp-service"
-    app_env: str = "dev"
+
+    app_name: str
+    app_env: str
 
     vault_addr: str
     vault_token: str
 
-    vault_mount_point: str = "secret"
-    vault_secret_path: str = "dev/idp"
+    vault_mount_point: str
+    vault_secret_path: str
 
-    jwt_algorithm: str = "RS256"
-    jwt_access_token_expire_minutes: int = 15
+    jwt_algorithm: str
+    jwt_access_token_expire_minutes: int
 
     model_config = SettingsConfigDict(
         env_file=".env",
