@@ -975,6 +975,7 @@ source = { editable = "." }
 dependencies = [
     { name = "alembic" },
     { name = "asyncpg" },
+    { name = "email-validator" },
     { name = "fastapi", extra = ["standard"] },
     { name = "hvac" },
     { name = "pwdlib", extra = ["argon2"] },
@@ -996,6 +997,7 @@ dev = [
 requires-dist = [
     { name = "alembic", specifier = ">=1.20.1" },
     { name = "asyncpg", specifier = ">=0.32.0" },
+    { name = "email-validator", specifier = ">=2.4.0" },
     { name = "fastapi", extras = ["standard"], specifier = ">=0.168.3" },
     { name = "hvac", specifier = ">=2.4.0" },
     { name = "pwdlib", extras = ["argon2"], specifier = ">=0.4.2" },
