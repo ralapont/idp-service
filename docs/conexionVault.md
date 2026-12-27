@@ -38,3 +38,44 @@ Y al acceder a Server Starter
 ![Texto alternativo](imagenes/1Q3lF6WB4B.png)
 
 Si ejecutamos los dos endpoints obtendremos respuesta OK
+
+### Otras formas de ejecutar el servicio
+
+Desde la raíz del proyecto:
+
+``` powershell
+
+uv run fastapi dev --entrypoint idp_service.app.main:app
+```
+
+Este comando indica:
+
+* idp_service: paquete principal.
+* app.main: módulo que contiene la aplicación.
+* :app: instancia de FastAPI que queremos ejecutar.
+
+FastAPI admite oficialmente esta forma de indicar el punto de entrada.
+
+### Una opción todavía mejor: pyproject.toml
+
+Como estamos construyendo un servicio que queremos mantener a largo plazo, podemos configurar el punto de entrada una sola vez.
+
+Abre: pyproject.toml
+
+Añade esta sección:
+
+``` toml
+
+[tool.fastapi]
+entrypoint = "idp_service.app.main:app"
+```
+
+Después podrás arrancar nuestro servicio simplemente con:
+
+``` powershell
+
+uv run fastapi dev
+```
+
+FastAPI recomienda configurar el punto de entrada en pyproject.toml para evitar tener que indicar la ruta cada vez.
+

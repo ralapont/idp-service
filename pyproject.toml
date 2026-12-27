@@ -34,3 +34,6 @@ dev = [
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.8",
 ]
+
+[tool.fastapi]
+entrypoint = "idp_service.app.main:app"
