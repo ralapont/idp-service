@@ -12,3 +12,4 @@
 
 6. [Ver Creación de endpoint](docs/firstEndpoint.md)
 
+7. [Ver Autenticación con Credenciales](docs/authCredentials.md)
