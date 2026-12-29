@@ -13,3 +13,5 @@
 6. [Ver Creación de endpoint](docs/firstEndpoint.md)
 
 7. [Ver Autenticación con Credenciales](docs/authCredentials.md)
+
+8. [Ver JWT con RS256](docs/jwtconrs256.md)

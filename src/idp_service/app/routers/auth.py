@@ -11,10 +11,9 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 
 from idp_service.app.db.session import get_session
 
-from idp_service.app.schemas.auth import (
-    LoginRequest,
-    LoginResponse,
-)
+from idp_service.app.schemas.auth import LoginRequest
+
+from idp_service.app.schemas.token import TokenResponse
 
 from idp_service.app.services.auth_service import (
     AuthService,
@@ -30,12 +29,15 @@ router = APIRouter(
 
 @router.post(
     "/login",
-    response_model=LoginResponse,
+    response_model=TokenResponse,
     status_code=status.HTTP_200_OK,
-    summary="Comprobar credenciales de usuario",
+    summary="Autenticar usuario y emitir JWT",
     responses={
         401: {
             "description": "Credenciales incorrectas",
+        },
+        503: {
+            "description": "Servicio de firma no disponible",
         },
     },
 )
@@ -45,23 +47,21 @@ async def login(
         AsyncSession,
         Depends(get_session),
     ],
-) -> LoginResponse:
+) -> TokenResponse:
 
     service = AuthService(session)
 
     try:
-        user = await service.authenticate(
+        return await service.login(
             username=credentials.username,
             password=credentials.password,
-        )
-
-        return LoginResponse(
-            authenticated=True,
-            user=user,
         )
 
     except InvalidCredentialsError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Credenciales incorrectas.",
+            headers={
+                "WWW-Authenticate": "Bearer",
+            },
         ) from None
