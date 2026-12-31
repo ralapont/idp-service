@@ -11,6 +11,10 @@ from idp_service.app.routers.auth import (
     router as auth_router,
 )
 
+from idp_service.app.routers.admin import (
+    router as admin_router,
+)
+
 app = FastAPI(
     title=settings.app_name,
     version="0.1.0",
@@ -19,6 +23,7 @@ app = FastAPI(
 # Registrar routers
 app.include_router(users_router)
 app.include_router(auth_router)
+app.include_router(admin_router)
 
 @app.get("/health")
 async def health():

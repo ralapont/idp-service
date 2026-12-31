@@ -3,6 +3,13 @@ from uuid import UUID
 
 import jwt
 
+from collections.abc import Callable
+
+from sqlmodel import select
+
+from idp_service.app.models.role import Role
+from idp_service.app.models.links import UserRoleLink
+
 from fastapi import (
     Depends,
     HTTPException,
@@ -88,3 +95,52 @@ async def get_current_user(
         raise authentication_error
 
     return user
+
+def require_roles(
+    *allowed_roles: str,
+) -> Callable:
+    """
+    Dependencia que comprueba si el usuario
+    tiene alguno de los roles permitidos.
+    """
+
+    if not allowed_roles:
+        raise ValueError(
+            "Debe indicarse al menos un rol."
+        )
+
+    async def check_roles(
+        current_user: Annotated[
+            User,
+            Depends(get_current_user),
+        ],
+        session: Annotated[
+            AsyncSession,
+            Depends(get_session),
+        ],
+    ) -> User:
+
+        statement = (
+            select(Role.name)
+            .join(
+                UserRoleLink,
+                UserRoleLink.role_id == Role.id,
+            )
+            .where(
+                UserRoleLink.user_id == current_user.id
+            )
+        )
+
+        result = await session.exec(statement)
+
+        user_roles = set(result.all())
+
+        if not user_roles.intersection(allowed_roles):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="No tienes permisos para esta operación.",
+            )
+
+        return current_user
+
+    return check_roles

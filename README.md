@@ -17,3 +17,5 @@
 8. [Ver JWT con RS256](docs/jwtconrs256.md)
 
 9. [Ver Verificar JWT](docs/jwtverify.md)
+
+10. [Ver Autorización mediante roles](docs/authRoles.md)
